@@ -1,0 +1,116 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@theme inline {
+  --color-background: var(--ivory);
+  --color-foreground: var(--midnight-navy);
+  --font-display: var(--font-sora);
+  --font-grotesk: var(--font-space-grotesk);
+  --font-sans: var(--font-manrope);
+  --font-editorial: var(--font-inter);
+}
+
+:root {
+  --ivory: #f4f0e8;
+  --midnight-navy: #172c48;
+  --electric-blue: #526ef5;
+  --lime-green: #c9f36a;
+  --soft-lavender: #e8e5ff;
+  --deep-navy: #101b33;
+  --white: #ffffff;
+  --radius: 1rem;
+}
+
+@layer base {
+  * {
+    border-color: rgba(23, 44, 72, 0.12);
+  }
+
+  html {
+    background-color: var(--ivory);
+    color: var(--midnight-navy);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--ivory);
+    color: var(--midnight-navy);
+    font-family: var(--font-manrope), var(--font-inter), system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2 {
+    font-family: var(--font-sora), system-ui, sans-serif;
+  }
+
+  h3,
+  h4,
+  .font-grotesk {
+    font-family: var(--font-space-grotesk), system-ui, sans-serif;
+  }
+
+  .font-editorial {
+    font-family: var(--font-inter), var(--font-manrope), system-ui, sans-serif;
+  }
+}
+
+/* Subtle architectural editorial hairlines */
+.bg-ivory-grid {
+  background-image:
+    linear-gradient(to right, rgba(23, 44, 72, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(23, 44, 72, 0.045) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+.bg-navy-grid {
+  background-image:
+    linear-gradient(to right, rgba(232, 229, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(232, 229, 255, 0.06) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+/* Editorial tactile surface */
+.editorial-sheet {
+  background-color: #ffffff;
+  border: 1px solid rgba(23, 44, 72, 0.1);
+  box-shadow: 0 24px 60px -32px rgba(23, 44, 72, 0.16);
+}
+
+.glass-ivory {
+  background: rgba(244, 240, 232, 0.8);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(23, 44, 72, 0.1);
+}
+
+/* Custom editorial scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f4f0e8;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(23, 44, 72, 0.24);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #526ef5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
